@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Islam AI</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#0f172a;
+    color:white;
+    text-align:center;
+}
+
+/* شاشة الترحيب */
+#welcomeScreen{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:#020617;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:10;
+}
+
+#welcomeScreen input{
+    padding:10px;
+    font-size:18px;
+    border-radius:8px;
+    border:none;
+    margin:10px;
+    text-align:center;
+}
+
+#welcomeScreen button{
+    padding:10px 20px;
+    font-size:18px;
+    border:none;
+    border-radius:8px;
+    background:#22c55e;
+    cursor:pointer;
+}
+
+/* محتوى الموقع */
+#content{
+    display:none;
+    padding:30px;
+}
+
+.glow{
+    color:yellow;
+    text-shadow:0 0 15px yellow;
+}
+</style>
+</head>
+
+<body>
+
+<!-- شاشة الترحيب -->
+<div id="welcomeScreen">
+    <h2>👋 أهلاً بيك</h2>
+    <p>اكتب اسمك</p>
+    <input id="nameInput" placeholder="اسمك">
+    <button onclick="enterSite()">دخول</button>
+</div>
+
+<!-- الموقع -->
+<div id="content">
+    <h1 class="glow" id="welcomeText"></h1>
+    <p>🤖 ده موقع Islam AI</p>
+</div>
+
+<script>
+function enterSite(){
+    let name = document.getElementById("nameInput").value.trim();
+    if(name === "") return;
+
+    document.getElementById("welcomeText").innerText = "نورت يا " + name + " 🌟";
+    document.getElementById("welcomeScreen").style.display = "none";
+    document.getElementById("content").style.display = "block";
+}
+</script>
+
+</body>
+</html>
